@@ -18,12 +18,27 @@ const { title } = Astro.props;
   <body>
     <div id="viewport">
       <div id="layout">
-          <div id="sidebar">
-
-          </div>
-          <div id="mainview">
+          <aside id="sidebar">
+            <section class="sidebar-header">
+                <h1 id="site-title">ZNKLOG</h1>
+            </section>
+            <section class="sidebar-ad">
+                <div id="ad-placeholder" aria-label="광고 영역">
+                  광고 영역 (300 × 250)
+                </div>
+            </section>
+            <section class="sidebar-nav">
+                <ul>
+                    <li><a href="/">HOME</a></li>
+                </ul>
+            </section>
+            <section class="sidebar-footer">
+                <div>© 2026 ZNKLOG</div>
+            </section>
+          </aside>
+          <main id="mainview">
             <slot/>
-          </div>
+          </main>
       </div>
       <div id="desktop-notice">
         웹브라우저의 크기가 1024 x 700 이상이 되어야 화면이 정상적으로 보입니다.
@@ -33,12 +48,20 @@ const { title } = Astro.props;
 </html>
 
 <style>
+  :root {
+    --layout-spacing: 10px;
+  }
+
   body {
     font-family: sans-serif;
+    color: #1e293b;
+    background-color: #f8fafc;
   }
 
   #desktop-notice {
     display: none;
+    color: #334155;
+    background-color: #f8fafc;
   }
 
   @media (width < 1024px), (height < 700px) {
@@ -69,19 +92,100 @@ const { title } = Astro.props;
     top: 0;
     left: 0;
     bottom: 0;
-    width: 360px;
+    width: 320px;
 
-    background-color: #eee;
+    background-color: #f1f5f9;
   }
 
   #mainview {
     position: absolute;
     top: 0;
-    left: 360px;
+    left: 320px;
     bottom: 0;
     width: 100%;
     max-width: 1440px;
+    box-sizing: border-box;
+    padding: var(--layout-spacing);
 
-    background-color: #ccc;
+    background-color: #ffffff;
   }
+
+  #site-title {
+    color: #0f172a;
+  }
+
+  #ad-placeholder {
+    color: #64748b;
+    background-color: #e2e8f0;
+    border: 1px dashed #94a3b8;
+  }
+
+  #sidebar a {
+    color: #2563eb;
+  }
+
+  #sidebar a:hover {
+    color: #1d4ed8;
+  }
+
+  #sidebar footer {
+    color: #64748b;
+  }
+
+  #sidebar .sidebar-header,
+  #sidebar .sidebar-ad,
+  #sidebar .sidebar-nav,
+  #sidebar .sidebar-footer {
+    padding: 0 var(--layout-spacing);
+    margin: var(--layout-spacing) 0;
+  }
+
+  #sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #sidebar .sidebar-header {
+    flex: 0 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #sidebar .sidebar-ad {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  #ad-placeholder {
+    width: 300px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #sidebar .sidebar-nav {
+    flex: 1 0 0;
+    text-align: center;
+  }
+
+  #sidebar .sidebar-nav ul {
+    padding: 0;
+  }
+
+  #sidebar .sidebar-nav a {
+    display: block;
+    padding: 10px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+
+  #sidebar .sidebar-footer {
+    flex: 0 0 auto;
+    text-align: center;
+  }
+
 </style>
